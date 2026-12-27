@@ -1,3 +1,4 @@
+@font-face { font-family: "Host Grotesk"; src: url(font.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
   --ink: #0c1130; --blue: #2447f9; --sun: #ffcb3d; --paper: #f3f5fc; --line: #d3daf0; --soft: #4b5478; --white: #fff;
   --rx: 0; --ry: 0; --pad: clamp(5rem, 11vw, 10rem);
@@ -266,3 +267,6 @@ footer { background: var(--ink); color: var(--white); overflow: clip; padding-to
 .snd:hover, .snd[aria-pressed=true] { background: var(--sun); }
 @media (min-width: 900px) { .phone { flex-basis: min(17.5rem, calc((100svh - 20rem) * .5625)); } }
 @media (max-width: 640px) { .v-aivideo .phone { border-radius: 1.3rem; border-width: .25rem; } .v-aivideo .phone span { font-size: .82rem; padding: 2rem .6rem .6rem; } }
+.show { scroll-margin-top: 7rem; }
+.pan, .tilt .frame { will-change: transform; }
+@media (max-width: 899px) { .bar { backdrop-filter: none; } .frame, .phone { box-shadow: 0 1rem 1.5rem -.8rem #0009; } }

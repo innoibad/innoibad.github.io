@@ -2,9 +2,9 @@
 const { wa, header, footer, visual, SERVICES } = require('./parts');
 const chat = wa('Hello I Developer, I need help with: ');
 const SHOTS = [
-  ['jacket', 'lumina', 'LUMINA jacket store', 'An online store that picks the jacket for the weather. Shop, product, bag and checkout pages all work.', 'Move the slider to Murree and watch the jacket change.', 'Open the store', 1152, 2160, 'LUMINA store page with a temperature slider, a camel coat and a grid of jackets'],
-  ['coding-night-19-4-2026', 'helphub', 'HelpHub AI', 'Students write what they are stuck on and see who can help. Started at SMIT Grand Coding Night 2026.', 'Type a problem in your own words and see who matches.', 'Open HelpHub', 1280, 1500, 'HelpHub AI page where a student writes a problem and sees people who can help'],
-  ['Hackathon-2-28-2026', 'clinic', 'AI Clinic Manager', 'One screen for a clinic’s schedule, patients and prescriptions. Started at a hackathon in February 2026.', 'Open it as Reception and book a visit.', 'Open the clinic', 1280, 1100, 'AI Clinic Manager schedule with three doctors and the day’s patients'],
+  ['jacket', 'lumina', 'LUMINA jacket store', 'An online store that picks the jacket for the weather. Shop, product, bag and checkout pages all work.', 'Move the slider to Murree and watch the jacket change.', 'Open the store', 1000, 1876, 'LUMINA store page with a temperature slider, a camel coat and a grid of jackets'],
+  ['coding-night-19-4-2026', 'helphub', 'HelpHub AI', 'Students write what they are stuck on and see who can help. Started at SMIT Grand Coding Night 2026.', 'Type a problem in your own words and see who matches.', 'Open HelpHub', 1000, 1172, 'HelpHub AI page where a student writes a problem and sees people who can help'],
+  ['Hackathon-2-28-2026', 'clinic', 'AI Clinic Manager', 'One screen for a clinic’s schedule, patients and prescriptions. Started at a hackathon in February 2026.', 'Open it as Reception and book a visit.', 'Open the clinic', 1000, 860, 'AI Clinic Manager schedule with three doctors and the day’s patients'],
 ];
 const FAQ = [
   ['What is I Developer?', 'I Developer is a digital agency run by Ibad Ahmed in Karachi, Pakistan. It offers website development, SEO, digital marketing, business and account handling, video editing and AI video.'],
@@ -44,12 +44,12 @@ ${header('', chat)}
           <div class="chrome"><i></i><i></i><i></i><span data-t="name">Zaiqa Kitchen</span></div>
           <div class="site">
             <div class="snav"><b data-t="name">Zaiqa Kitchen</b><span data-t="n1">Menu</span><span data-t="n2">Find us</span></div>
-            <img class="pic" data-pic="0" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=900&h=620&fit=crop&q=75" alt="">
+            <img class="pic" data-pic="0" src="images/hero/1585937421612-70a008356fbe-0.webp" alt="">
             <strong data-t="line">Hot karahi, made when you order</strong>
             <em data-t="act">Order on WhatsApp</em>
           </div>
         </div>
-        <div class="reel"><img data-pic="1" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&h=900&fit=crop&q=75" alt=""><b data-t="reel">Friday special is back</b><span data-t="name">Zaiqa Kitchen</span><u></u></div>
+        <div class="reel"><img data-pic="1" src="images/hero/1565557623262-b51c2513a641-1.webp" alt=""><b data-t="reel">Friday special is back</b><span data-t="name">Zaiqa Kitchen</span><u></u></div>
         <div class="found"><p><span data-t="q">karahi near me</span></p><b data-t="name">Zaiqa Kitchen</b><small data-t="desc">Fresh karahi, tikka and naan. See the menu and order.</small></div>
       </div>
     </div>
@@ -74,8 +74,8 @@ ${SERVICES.map(([k, n, url, text, see], i) => `    <article class="card c-${k}" 
   <div class="wrap">
     <h2>Real sites you can open and use</h2>
     <p class="lead">We designed and built all three as demos. They scroll here, and they work when you open them.</p>
-${SHOTS.map(([u, i, n, d, t, b, w, h, alt], k) => `    <article class="show${k % 2 ? ' flip' : ''}">
-      <a class="tilt" href="https://innoibad.github.io/${u}/" tabindex="-1" aria-hidden="true"><span class="frame"><i></i><i></i><i></i><span class="view"><img class="pan" loading="lazy" src="images/tall-${i}.jpg" width="${w}" height="${h}" alt="${alt}"></span></span></a>
+${SHOTS.map(([u, i, n, d, t, b, w, h, alt], k) => `    <article id="${i}" class="show${k % 2 ? ' flip' : ''}">
+      <a class="tilt" href="https://innoibad.github.io/${u}/" tabindex="-1" aria-hidden="true"><span class="frame"><i></i><i></i><i></i><span class="view"><img class="pan" loading="lazy" src="images/tall-${i}.webp" width="${w}" height="${h}" alt="${alt}"></span></span></a>
       <div>
         <h3>${n}</h3>
         <p>${d}</p>
