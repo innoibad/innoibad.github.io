@@ -1,0 +1,5 @@
+# Search engines and ChatGPT search (OAI-SearchBot) are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://innoibad.github.io/sitemap.xml
