@@ -105,7 +105,7 @@ const row = p => `        <tr><th scope="row"><a href="{base}${p.page}/">${p.nam
 function page(d) {
   const url = SITE + d.slug + '/';
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Service', '@id': url + '#service', name: d.service, serviceType: d.service, url, description: d.desc, areaServed: { '@type': 'Country', name: 'Pakistan' },
+    { '@type': 'Service', '@id': url + '#service', name: d.service, serviceType: d.service, url, description: d.desc, areaServed: [{ '@type': 'City', name: 'Karachi' }, { '@type': 'Country', name: 'Pakistan' }],
       provider: { '@type': 'ProfessionalService', '@id': SITE + '#agency', name: 'I Developer', url: SITE, telephone: '+923711023020' }, offers: d.prices.map(k => offer(P[k])) },
     { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'I Developer', item: SITE }, { '@type': 'ListItem', position: 2, name: d.service, item: url }] },
@@ -219,7 +219,7 @@ ${PAGES.filter(o => o !== d).map(o => `      <li><a href="../${o.slug}/">${o.ser
       <p>Send a message with your business name, the service you want and when you need it.</p>
       <a class="button" href="${chat}" target="_blank" rel="noopener">Message on WhatsApp</a>
       <p class="also">Or call <a href="tel:+923711023020">0371 1023020</a></p>
-      <p class="small">I Developer, by Ibad Ahmed. <a href="../">Go to the home page</a></p>
+      <p class="small">I Developer, by Ibad Ahmed. We meet clients in Karachi and work online across Pakistan. <a href="../">Go to the home page</a></p>
     </div>
     <div class="stage" data-stage="footer" data-on="blue"></div>
   </div>
