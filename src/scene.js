@@ -238,10 +238,13 @@ function start() {
   }, { passive: true });
 
   /* ---------- which shape to show ---------- */
+  // a service page names its own shape on the hero stage
+  const firstShape = document.querySelector('.stage[data-stage=hero]')?.dataset.shape || 'web';
   let heroShape = 'i', serviceShape = 'web';
   const articles = [...document.querySelectorAll('.services [data-shape]')];
   function pickService() {
     const line = innerWidth > 800 ? H * 0.5 : H * 0.62;
+    if (!articles.length) return;
     let best = articles[0], d = Infinity;
     for (const a of articles) {
       const r = a.getBoundingClientRect(), m = Math.abs((r.top + r.bottom) / 2 - line);
@@ -284,7 +287,7 @@ function start() {
   function frame(ms) {
     raf = 0;
     const dt = Math.min(0.1, (ms - last) / 1000 || 0.016); last = ms; clock += dt;
-    if (heroShape === 'i' && clock > 2.3) heroShape = 'web';
+    if (heroShape === 'i' && clock > 2.3) heroShape = firstShape;
     pickService();
     leanScreens(dt);
     const show = place(dt);
@@ -364,7 +367,7 @@ function start() {
   calmQuery.addEventListener('change', e => { paused = e.matches; label(); wake(); });
 
   // Opening: the blocks gather into the letter I, then the I builds the first service.
-  if (paused) heroShape = 'web';
+  if (paused) heroShape = firstShape;
   wake();
 }
 start();

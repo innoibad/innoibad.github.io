@@ -36,25 +36,116 @@
       "founder": {
         "@type": "Person",
         "name": "Ibad Ahmed",
-        "sameAs": ["https://github.com/innoibad", "https://www.instagram.com/ibad_tech.ai/", "https://www.instagram.com/ibad.unfiltered/"]
+        "sameAs": [
+          "https://github.com/innoibad",
+          "https://www.instagram.com/ibad_tech.ai/",
+          "https://www.instagram.com/ibad.unfiltered/"
+        ]
       },
-      "address": { "@type": "PostalAddress", "addressCountry": "PK" },
-      "sameAs": ["https://github.com/innoibad", "https://www.instagram.com/ibad_tech.ai/", "https://www.instagram.com/ibad.unfiltered/"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PK"
+      },
+      "sameAs": [
+        "https://github.com/innoibad",
+        "https://www.instagram.com/ibad_tech.ai/",
+        "https://www.instagram.com/ibad.unfiltered/"
+      ],
       "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website development" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO and Google ranking" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digital marketing" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online business handling" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social media account handling" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Video editing" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI video generation and video ranking" } }
-      ]
+        {
+          "@type": "Offer",
+          "name": "Business website",
+          "url": "https://innoibad.github.io/website-development/",
+          "priceCurrency": "PKR",
+          "price": 8000,
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "PKR",
+            "minPrice": 8000,
+            "unitText": "per website"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Reel editing",
+          "url": "https://innoibad.github.io/video-editing/",
+          "priceCurrency": "PKR",
+          "price": 500,
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "PKR",
+            "minPrice": 500,
+            "unitText": "per reel"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "AI video, single",
+          "url": "https://innoibad.github.io/ai-video/",
+          "priceCurrency": "PKR",
+          "price": 800,
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "PKR",
+            "minPrice": 800,
+            "unitText": "per video"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "AI video, pack of 30",
+          "url": "https://innoibad.github.io/ai-video/",
+          "priceCurrency": "PKR",
+          "price": 14000,
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "PKR",
+            "price": 14000,
+            "unitText": "for 30 videos"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Social media handling",
+          "url": "https://innoibad.github.io/social-media-management/",
+          "priceCurrency": "PKR",
+          "price": 10000,
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "PKR",
+            "minPrice": 10000,
+            "unitText": "per month"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "SEO",
+          "url": "https://innoibad.github.io/seo/",
+          "priceCurrency": "PKR",
+          "price": 9000,
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "PKR",
+            "minPrice": 9000,
+            "unitText": "per month"
+          }
+        }
+      ],
+      "priceRange": "Rs 500 - Rs 14,000"
     },
     {
       "@type": "WebSite",
       "name": "I Developer",
       "url": "https://innoibad.github.io/",
-      "publisher": { "@id": "https://innoibad.github.io/#agency" }
+      "publisher": {
+        "@id": "https://innoibad.github.io/#agency"
+      }
     }
   ]
 }
@@ -68,6 +159,7 @@
     <a class="brand" href="#main" aria-label="I Developer, home"><span class="beam" aria-hidden="true"></span>Developer</a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#prices">Prices</a>
       <a href="#work">Work</a>
       <a href="#questions">Questions</a>
       <a href="#contact">Contact</a>
@@ -103,11 +195,11 @@
     </div>
     <div class="services">
       <article data-shape="web">
-        <h3>Website development</h3>
+        <h3><a href="website-development/">Website development</a></h3>
         <p>Business sites, online stores and web apps that work on phones as well as computers. You get a live link, not just a design.</p>
       </article>
       <article data-shape="seo">
-        <h3>SEO and Google ranking</h3>
+        <h3><a href="seo/">SEO and Google ranking</a></h3>
         <p>We find what your customers search for, then fix your pages, speed and site structure around it so Google can understand and rank them.</p>
       </article>
       <article data-shape="marketing">
@@ -119,21 +211,43 @@
         <p>We look after the online side of your business: website updates, product listings, content and customer enquiries.</p>
       </article>
       <article data-shape="accounts">
-        <h3>Account handling</h3>
+        <h3><a href="social-media-management/">Account handling</a></h3>
         <p>Day-to-day care of your social media accounts, including profile setup, a posting schedule, captions and replies.</p>
       </article>
       <article data-shape="editing">
-        <h3>Video editing</h3>
+        <h3><a href="video-editing/">Video editing</a></h3>
         <p>Raw footage turned into finished reels, shorts and long videos with clean cuts, captions, motion graphics and sound.</p>
         <a class="see" href="https://www.instagram.com/ibad.unfiltered/" target="_blank" rel="noopener">Watch our edits on Instagram</a>
       </article>
       <article data-shape="aivideo">
-        <h3>AI video and video ranking</h3>
+        <h3><a href="ai-video/">AI video and video ranking</a></h3>
         <p>AI-generated scenes, characters and voice for ads and reels, plus the titles, descriptions and keywords that help people find the video.</p>
         <a class="see" href="https://www.instagram.com/ibad_tech.ai/" target="_blank" rel="noopener">Watch our AI videos on Instagram</a>
       </article>
     </div>
   </section>
+
+  <!-- PRICES -->
+  <section id="prices" class="price-band">
+    <div class="wrap split">
+      <h2>Prices</h2>
+      <div>
+        <table class="prices">
+          <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
+          <tbody>
+        <tr><th scope="row"><a href="website-development/">Business website</a></th><td><strong>From Rs 8,000</strong> per website</td><td>Rs 15,000</td></tr>
+        <tr><th scope="row"><a href="video-editing/">Reel editing</a></th><td><strong>From Rs 500</strong> per reel</td><td>Rs 5,000</td></tr>
+        <tr><th scope="row"><a href="ai-video/">AI video, single</a></th><td><strong>From Rs 800</strong> per video</td><td>Same price</td></tr>
+        <tr><th scope="row"><a href="ai-video/">AI video, pack of 30</a></th><td><strong>Rs 14,000</strong> for 30 videos</td><td>Rs 24,000</td></tr>
+        <tr><th scope="row"><a href="social-media-management/">Social media handling</a></th><td><strong>From Rs 10,000</strong> per month</td><td>Same price</td></tr>
+        <tr><th scope="row"><a href="seo/">SEO</a></th><td><strong>From Rs 9,000</strong> per month</td><td>Same price</td></tr>
+          </tbody>
+        </table>
+        <p class="note">You get the final price in writing before any work starts.</p>
+      </div>
+    </div>
+  </section>
+<!-- /PRICES -->
 
   <section id="work" class="work">
     <div class="wrap">
@@ -184,7 +298,7 @@
       </details>
       <details>
         <summary>How much does a website cost?</summary>
-        <p>It depends on the number of pages and on features such as payments or logins. Send us your idea and we will reply with a price before any work starts.</p>
+        <p>A business website starts from Rs 8,000 at launch price. Online stores, logins and payment features cost more. Send us your idea and we will reply with the full price before any work starts.</p>
       </details>
       <details lang="ur-Latn">
         <summary>Pakistan mein website kaun bana kar deta hai?</summary>
