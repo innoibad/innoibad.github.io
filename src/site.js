@@ -12,7 +12,7 @@ $('#menu').onclick = e => { if (e.target.closest('a') && document.body.classList
 
 /* motion switch */
 const sw = $('#motion');
-const setStill = v => { still = v; root.classList.toggle('still', v); sw.textContent = v ? 'Play motion' : 'Pause motion'; if (v) { root.style.setProperty('--rx', 0); root.style.setProperty('--ry', 0); } };
+const setStill = v => { still = v; root.classList.toggle('still', v); sw.textContent = v ? 'Play motion' : 'Pause motion'; $$('.phone video').forEach(x => { if (v) x.pause(); else if (x.closest('.go')) x.play().catch(() => {}); }); if (v) { root.style.setProperty('--rx', 0); root.style.setProperty('--ry', 0); } };
 sw.hidden = false; setStill(still); sw.onclick = () => setStill(!still);
 calm.addEventListener('change', e => setStill(e.matches));
 
@@ -52,8 +52,15 @@ if (hero) {
   if (matchMedia('(hover:hover)').matches) hero.addEventListener('pointermove', e => { if (still) return; root.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 14).toFixed(2)); root.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 10).toFixed(2)); }, { passive: true });
 }
 
+/* our videos: silent until asked, one sound at a time */
+const quiet = v => { v.muted = true; const b = v.closest('.phone').querySelector('.snd'); b.textContent = 'Sound on'; b.setAttribute('aria-pressed', 'false'); };
+$$('.snd').forEach(b => { b.onclick = () => { const v = $('video', b.parentElement), on = v.muted || v.paused; $$('.phone video').forEach(quiet); if (!on) return; v.muted = false; v.currentTime = 0; v.play().catch(() => quiet(v)); b.textContent = 'Sound off'; b.setAttribute('aria-pressed', 'true'); }; });
+
 /* little pictures only run while they are on screen */
-const seen = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('go', e.isIntersecting)), { threshold: .35 });
+const seen = new IntersectionObserver(l => l.forEach(e => {
+  e.target.classList.toggle('go', e.isIntersecting);
+  $$('video', e.target).forEach(v => { if (!e.isIntersecting) { v.pause(); quiet(v); } else if (!still) v.play().catch(() => {}); });
+}), { threshold: .35 });
 $$('.vis').forEach(v => seen.observe(v));
 
 /* scroll: the deck sinks back, the project pages scroll inside their frames */

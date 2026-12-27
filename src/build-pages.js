@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..');
 const SITE = 'https://innoibad.github.io/';
 const today = new Date().toISOString().slice(0, 10);
 const rs = n => 'Rs ' + n.toLocaleString('en-US');
-const { wa, header, footer, visual } = require('./parts');
+const { wa, header, footer, visual, VIDEOS } = require('./parts');
 
 const PRICES = [
   { key: 'website', name: 'Business website', price: 8000, regular: 15000, unit: 'per website', from: true, page: 'website-development' },
@@ -111,6 +111,7 @@ function page(d) {
     { '@type': 'Service', '@id': url + '#service', name: d.service, serviceType: d.service, url, description: d.desc, areaServed: [{ '@type': 'City', name: 'Karachi' }, { '@type': 'Country', name: 'Pakistan' }],
       provider: { '@type': 'ProfessionalService', '@id': SITE + '#agency', name: 'I Developer', url: SITE, telephone: '+923711023020' }, offers: d.prices.map(k => offer(P[k])) },
     { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ...Object.entries(VIDEOS).filter(([, v]) => v.page === d.slug).map(([id, v]) => ({ '@type': 'VideoObject', name: v.name, description: v.about, thumbnailUrl: `${SITE}videos/${id}.jpg`, contentUrl: `${SITE}videos/${id}.mp4`, uploadDate: v.date + 'T12:00:00+05:00', duration: `PT${v.secs}S` })),
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'I Developer', item: SITE }, { '@type': 'ListItem', position: 2, name: d.service, item: url }] },
   ] };
   const chat = wa(`Hello I Developer, I want to ask about: ${d.service}`);
