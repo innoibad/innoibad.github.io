@@ -14,11 +14,11 @@
 <meta property="og:url" content="https://innoibad.github.io/social-media-management/">
 <meta property="og:image" content="https://innoibad.github.io/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b3fd6">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
 {
@@ -126,35 +126,36 @@
 <body class="service">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero">
-  <header class="top wrap">
-    <a class="brand" href="../" aria-label="I Developer, home"><span class="beam" aria-hidden="true"></span>Developer</a>
-    <nav aria-label="Main">
-      <a href="../#services">Services</a>
-      <a href="../#prices">Prices</a>
-      <a href="../#work">Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<header class="bar">
+  <a class="brand" href="../" aria-label="I Developer, home"><span class="beam" aria-hidden="true"></span>Developer</a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="../#services">Services</a>
+    <a href="../#work">Work</a>
+    <a href="../#prices">Prices</a>
+    <a href="../#questions">Questions</a>
+    <a class="btn small" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Social%20media%20account%20handling" target="_blank" rel="noopener">WhatsApp us</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero c-accounts">
   <div class="wrap opening">
-    <div class="stage" data-stage="hero" data-on="blue" data-shape="accounts"></div>
     <div class="pitch">
       <h1>Social media handling in Pakistan from Rs 10,000 a month</h1>
       <p>We look after your Instagram, Facebook or TikTok account day to day, so your page stays active while you run the business.</p>
-      <a class="button" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Social%20media%20account%20handling" target="_blank" rel="noopener">Ask on WhatsApp</a>
-      <button type="button" id="motion" hidden>Pause motion</button>
+      <a class="btn" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Social%20media%20account%20handling" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
+    <div class="vis v-accounts" aria-hidden="true"><div class="chat"><p>Yeh suit Large mein hai?</p><p class="me">Ji haan, Large aur XL dono hain.</p><p>Delivery kitne din mein?</p><p class="me">Karachi mein do din. Order laga dein?</p></div></div>
   </div>
-</div>
+</section>
 
-<main id="main">
   <section class="wrap split">
     <h2>Price</h2>
     <div>
       <table class="prices">
         <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
         <tbody>
-        <tr><th scope="row"><a href="../social-media-management/">Social media handling</a></th><td><strong>From Rs 10,000</strong> per month</td><td>Same price</td></tr>
+        <tr><th scope="row"><a href="../social-media-management/">Social media handling</a></th><td><strong>From Rs 10,000</strong> per month</td><td class="same">Same price</td></tr>
         </tbody>
       </table>
       <p class="note">You get the final price in writing before any work starts.</p>
@@ -183,9 +184,9 @@
     </ol>
   </section>
 
-  <section class="wrap split questions">
+  <section id="questions" class="wrap split">
     <h2>Questions people ask</h2>
-    <div>
+    <div class="qs">
       <details open>
         <summary>How much does social media management cost in Pakistan?</summary>
         <p>Account handling at I Developer starts from Rs 10,000 a month. The price depends on how many posts and platforms you need.</p>
@@ -207,27 +208,48 @@
 
   <section class="wrap split">
     <h2>Other services</h2>
-    <ul class="get">
+    <ul class="others">
       <li><a href="../website-development/">Website development</a></li>
       <li><a href="../video-editing/">Video editing</a></li>
       <li><a href="../ai-video/">AI video generation</a></li>
       <li><a href="../seo/">SEO</a></li>
     </ul>
   </section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Tell us about your business</h2>
+    <p class="lead">Send your business name, what you want and when you need it. You get a price before any work starts.</p>
+    <div class="send"><a class="btn sun big" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Social%20media%20account%20handling" target="_blank" rel="noopener">Message us on WhatsApp</a><p>Or call <a href="tel:+923711023020">0371 1023020</a></p></div>
+  </div>
+</section>
 </main>
 
-<footer id="contact">
-  <div class="wrap close">
-    <div>
-      <h2>Tell us what you need</h2>
-      <p>Send a message with your business name, the service you want and when you need it.</p>
-      <a class="button" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Social%20media%20account%20handling" target="_blank" rel="noopener">Message on WhatsApp</a>
-      <p class="also">Or call <a href="tel:+923711023020">0371 1023020</a></p>
-      <p class="small">I Developer, by Ibad Ahmed. We meet clients in Karachi and work online across Pakistan. <a href="../">Go to the home page</a></p>
-    </div>
-    <div class="stage" data-stage="footer" data-on="blue"></div>
+<footer>
+  <div class="wrap foot">
+    <p>I Developer is run by <a href="https://www.linkedin.com/in/ibad-ahmed-8b2a83366/">Ibad Ahmed</a>. We meet clients in Karachi and work online across Pakistan.</p>
+    <ul>
+      <li><a href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Social%20media%20account%20handling">WhatsApp 0371 1023020</a></li>
+      <li><a href="tel:+923711023020">Call us</a></li>
+      <li><a href="https://www.linkedin.com/company/i-developer-karachi/">LinkedIn</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://www.instagram.com/ibad.unfiltered/">Our edits</a></li>
+      <li><a href="https://www.instagram.com/ibad_tech.ai/">Our AI videos</a></li>
+      <li><a href="https://github.com/innoibad">Our code</a></li>
+    </ul>
+    <ul>
+      <li><a href="../website-development/">Websites</a></li>
+      <li><a href="../seo/">SEO</a></li>
+      <li><a href="../social-media-management/">Account handling</a></li>
+      <li><a href="../video-editing/">Video editing</a></li>
+      <li><a href="../ai-video/">AI video</a></li>
+    </ul>
+    <button type="button" id="motion" hidden>Pause motion</button>
   </div>
+  <div class="giant" aria-hidden="true"><span class="beam" aria-hidden="true"></span>Developer</div>
 </footer>
-<script src="../scene.js" defer></script>
+<a class="float" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Social%20media%20account%20handling" target="_blank" rel="noopener">WhatsApp us</a>
+<script src="../site.js" defer></script>
 </body>
 </html>

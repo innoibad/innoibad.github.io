@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..');
 const SITE = 'https://innoibad.github.io/';
 const today = new Date().toISOString().slice(0, 10);
 const rs = n => 'Rs ' + n.toLocaleString('en-US');
-const wa = text => 'https://wa.me/923711023020?text=' + encodeURIComponent(text);
+const { wa, header, footer, visual } = require('./parts');
 
 const PRICES = [
   { key: 'website', name: 'Business website', price: 8000, regular: 15000, unit: 'per website', from: true, page: 'website-development' },
@@ -100,7 +100,7 @@ const offer = p => ({
   '@type': 'Offer', name: p.name, url: SITE + p.page + '/', priceCurrency: 'PKR', price: p.price, availability: 'https://schema.org/InStock',
   priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'PKR', ...(p.from ? { minPrice: p.price } : { price: p.price }), unitText: p.unit },
 });
-const row = p => `        <tr><th scope="row"><a href="{base}${p.page}/">${p.name}</a></th><td><strong>${amount(p).replace(/Rs /, 'Rs\u00a0')}</strong> ${p.unit}</td><td>${p.regular ? rs(p.regular) : 'Same price'}</td></tr>`;
+const row = p => `        <tr><th scope="row"><a href="{base}${p.page}/">${p.name}</a></th><td><strong>${amount(p).replace(/Rs /, 'Rs\u00a0')}</strong> ${p.unit}</td><td${p.regular ? '' : ' class="same"'}>${p.regular ? rs(p.regular) : 'Same price'}</td></tr>`;
 
 function page(d) {
   const url = SITE + d.slug + '/';
@@ -127,11 +127,11 @@ function page(d) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b3fd6">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 1)}
@@ -140,28 +140,19 @@ ${JSON.stringify(ld, null, 1)}
 <body class="service">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero">
-  <header class="top wrap">
-    <a class="brand" href="../" aria-label="I Developer, home"><span class="beam" aria-hidden="true"></span>Developer</a>
-    <nav aria-label="Main">
-      <a href="../#services">Services</a>
-      <a href="../#prices">Prices</a>
-      <a href="../#work">Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+${header('../', chat)}
+<main id="main">
+<section class="hero c-${d.shape}">
   <div class="wrap opening">
-    <div class="stage" data-stage="hero" data-on="blue" data-shape="${d.shape}"></div>
     <div class="pitch">
       <h1>${d.h1.replace(/Rs (?=\d)/g, 'Rs\u00a0')}</h1>
       <p>${d.intro}</p>
-      <a class="button" href="${chat}" target="_blank" rel="noopener">Ask on WhatsApp</a>
-      <button type="button" id="motion" hidden>Pause motion</button>
+      <a class="btn" href="${chat}" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
+    ${visual(d.shape, '../')}
   </div>
-</div>
+</section>
 
-<main id="main">
   <section class="wrap split">
     <h2>Price</h2>
     <div>
@@ -194,9 +185,9 @@ ${d.get.map(g => `        <li>${g}</li>`).join('\n')}
     </ol>
   </section>
 
-  <section class="wrap split questions">
+  <section id="questions" class="wrap split">
     <h2>Questions people ask</h2>
-    <div>
+    <div class="qs">
 ${d.faq.map(([q, a, l], i) => `      <details${i ? '' : ' open'}${l ? ' lang="ur-Latn"' : ''}>
         <summary>${q}</summary>
         <p>${a}</p>
@@ -206,25 +197,22 @@ ${d.faq.map(([q, a, l], i) => `      <details${i ? '' : ' open'}${l ? ' lang="ur
 
   <section class="wrap split">
     <h2>Other services</h2>
-    <ul class="get">
+    <ul class="others">
 ${PAGES.filter(o => o !== d).map(o => `      <li><a href="../${o.slug}/">${o.service}</a></li>`).join('\n')}
     </ul>
   </section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Tell us about your business</h2>
+    <p class="lead">Send your business name, what you want and when you need it. You get a price before any work starts.</p>
+    <div class="send"><a class="btn sun big" href="${chat}" target="_blank" rel="noopener">Message us on WhatsApp</a><p>Or call <a href="tel:+923711023020">0371 1023020</a></p></div>
+  </div>
+</section>
 </main>
 
-<footer id="contact">
-  <div class="wrap close">
-    <div>
-      <h2>Tell us what you need</h2>
-      <p>Send a message with your business name, the service you want and when you need it.</p>
-      <a class="button" href="${chat}" target="_blank" rel="noopener">Message on WhatsApp</a>
-      <p class="also">Or call <a href="tel:+923711023020">0371 1023020</a></p>
-      <p class="small">I Developer, by Ibad Ahmed. We meet clients in Karachi and work online across Pakistan. <a href="../">Go to the home page</a></p>
-    </div>
-    <div class="stage" data-stage="footer" data-on="blue"></div>
-  </div>
-</footer>
-<script src="../scene.js" defer></script>
+${footer('../', chat)}
+<script src="../site.js" defer></script>
 </body>
 </html>
 `;
@@ -238,25 +226,14 @@ for (const d of PAGES) {
 // Home page: everything between the markers is rewritten.
 const home = path.join(root, 'index.html');
 let h = fs.readFileSync(home, 'utf8');
-const between = (name, text) => {
-  const re = new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`);
-  if (!re.test(h)) throw Error('marker missing: ' + name);
-  h = h.replace(re, (_, a, b) => `${a}\n${text}\n${b}`);
-};
-between('PRICES', `  <section id="prices" class="price-band">
-    <div class="wrap split">
-      <h2>Prices</h2>
-      <div>
-        <table class="prices">
-          <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
-          <tbody>
+const table = `    <table class="prices">
+      <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
+      <tbody>
 ${PRICES.map(row).join('\n').replaceAll('{base}', '')}
-          </tbody>
-        </table>
-        <p class="note">You get the final price in writing before any work starts.</p>
-      </div>
-    </div>
-  </section>`);
+      </tbody>
+    </table>
+    <p class="note">You get the final price in writing before any work starts.</p>`;
+h = h.replace(/<body>[\s\S]*<\/body>/, () => require('./home')(table));
 const m = h.match(/ld\+json">([\s\S]*?)<\/script>/);
 const ld = JSON.parse(m[1]);
 ld['@graph'][0].priceRange = `${rs(500)} - ${rs(14000)}`;

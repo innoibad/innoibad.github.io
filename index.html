@@ -15,11 +15,11 @@
 <meta property="og:url" content="https://innoibad.github.io/">
 <meta property="og:image" content="https://innoibad.github.io/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b3fd6">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -156,211 +156,231 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<div class="hero">
-  <header class="top wrap">
-    <a class="brand" href="#main" aria-label="I Developer, home"><span class="beam" aria-hidden="true"></span>Developer</a>
-    <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#prices">Prices</a>
-      <a href="#work">Work</a>
-      <a href="#questions">Questions</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <div class="wrap opening">
-    <div class="stage" data-stage="hero" data-on="blue"></div>
-    <div class="pitch">
-    <p class="line" aria-hidden="true"><span class="beam"></span><span id="said">build websites</span></p>
-    <div class="picker" role="group" aria-label="Preview what I Developer does">
-      <button type="button" aria-pressed="true" data-say="build websites" data-shape="web">Websites</button>
-      <button type="button" aria-pressed="false" data-say="get you found" data-shape="seo">SEO</button>
-      <button type="button" aria-pressed="false" data-say="market brands" data-shape="marketing">Marketing</button>
-      <button type="button" aria-pressed="false" data-say="run accounts" data-shape="accounts">Accounts</button>
-      <button type="button" aria-pressed="false" data-say="edit videos" data-link="https://www.instagram.com/ibad.unfiltered/" data-watch="Watch our edits on Instagram" data-shape="editing">Editing</button>
-      <button type="button" aria-pressed="false" data-say="make AI video" data-link="https://www.instagram.com/ibad_tech.ai/" data-watch="Watch our AI videos on Instagram" data-shape="aivideo">AI video</button>
-    </div>
-    <p class="watch" aria-live="polite"><a id="watch" hidden target="_blank" rel="noopener"></a></p>
-      <h1>I Developer is a digital agency for websites, SEO, marketing and video.</h1>
-      <p>Run by Ibad Ahmed in Karachi. We meet clients in Karachi and work online across Pakistan. Get your website, your search presence and your content from one place.</p>
-      <a class="button" href="#contact">Tell us what you need</a>
-      <button type="button" id="motion" hidden>Pause motion</button>
-    </div>
-  </div>
-</div>
+<header class="bar">
+  <a class="brand" href="#main" aria-label="I Developer, home"><span class="beam" aria-hidden="true"></span>Developer</a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#prices">Prices</a>
+    <a href="#questions">Questions</a>
+    <a class="btn small" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20need%20help%20with%3A%20" target="_blank" rel="noopener">WhatsApp us</a>
+  </nav>
+</header>
 
 <main id="main">
-  <section id="services" class="wrap">
-    <div class="pin">
-      <h2>What we do</h2>
-      <div class="stage" data-stage="services" data-on="white"></div>
+<section class="hero" data-kind="food">
+  <div class="wrap opening">
+    <div class="pitch">
+      <h1>Watch your business go online</h1>
+      <p>Type your name and see a sample at once. I Developer is a digital agency in Karachi for websites, SEO, marketing and video.</p>
+      <form id="try">
+        <label for="biz">Your business name</label>
+        <input id="biz" maxlength="24" autocomplete="off" placeholder="Zaiqa Kitchen">
+        <div class="kinds" role="group" aria-label="Type of business">
+          <button type="button" data-k="food" aria-pressed="true">Food</button>
+          <button type="button" data-k="shop" aria-pressed="false">Clothes</button>
+          <button type="button" data-k="clinic" aria-pressed="false">Clinic</button>
+          <button type="button" data-k="salon" aria-pressed="false">Salon</button>
+          <button type="button" data-k="school" aria-pressed="false">School</button>
+        </div>
+        <a class="btn" id="want" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20need%20help%20with%3A%20" target="_blank" rel="noopener">Get this for my business</a>
+      </form>
     </div>
-    <div class="services">
-      <article data-shape="web">
-        <h3><a href="website-development/">Website development</a></h3>
-        <p>Business sites, online stores and web apps that work on phones as well as computers. You get a live link, not just a design.</p>
-      </article>
-      <article data-shape="seo">
-        <h3><a href="seo/">SEO and Google ranking</a></h3>
-        <p>We find what your customers search for, then fix your pages, speed and site structure around it so Google can understand and rank them.</p>
-      </article>
-      <article data-shape="marketing">
-        <h3>Digital marketing</h3>
-        <p>Posts, reels and campaigns planned around one goal at a time: more messages, more orders or more visitors.</p>
-      </article>
-      <article data-shape="business">
-        <h3>Business handling</h3>
-        <p>We look after the online side of your business: website updates, product listings, content and customer enquiries.</p>
-      </article>
-      <article data-shape="accounts">
-        <h3><a href="social-media-management/">Account handling</a></h3>
-        <p>Day-to-day care of your social media accounts, including profile setup, a posting schedule, captions and replies.</p>
-      </article>
-      <article data-shape="editing">
-        <h3><a href="video-editing/">Video editing</a></h3>
-        <p>Raw footage turned into finished reels, shorts and long videos with clean cuts, captions, motion graphics and sound.</p>
-        <a class="see" href="https://www.instagram.com/ibad.unfiltered/" target="_blank" rel="noopener">Watch our edits on Instagram</a>
-      </article>
-      <article data-shape="aivideo">
-        <h3><a href="ai-video/">AI video and video ranking</a></h3>
-        <p>AI-generated scenes, characters and voice for ads and reels, plus the titles, descriptions and keywords that help people find the video.</p>
-        <a class="see" href="https://www.instagram.com/ibad_tech.ai/" target="_blank" rel="noopener">Watch our AI videos on Instagram</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- PRICES -->
-  <section id="prices" class="price-band">
-    <div class="wrap split">
-      <h2>Prices</h2>
-      <div>
-        <table class="prices">
-          <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
-          <tbody>
-        <tr><th scope="row"><a href="website-development/">Business website</a></th><td><strong>From Rs 8,000</strong> per website</td><td>Rs 15,000</td></tr>
-        <tr><th scope="row"><a href="video-editing/">Reel editing</a></th><td><strong>From Rs 500</strong> per reel</td><td>Rs 5,000</td></tr>
-        <tr><th scope="row"><a href="ai-video/">AI video, single</a></th><td><strong>From Rs 800</strong> per video</td><td>Same price</td></tr>
-        <tr><th scope="row"><a href="ai-video/">AI video, pack of 30</a></th><td><strong>Rs 14,000</strong> for 30 videos</td><td>Rs 24,000</td></tr>
-        <tr><th scope="row"><a href="social-media-management/">Social media handling</a></th><td><strong>From Rs 10,000</strong> per month</td><td>Same price</td></tr>
-        <tr><th scope="row"><a href="seo/">SEO</a></th><td><strong>From Rs 9,000</strong> per month</td><td>Same price</td></tr>
-          </tbody>
-        </table>
-        <p class="note">You get the final price in writing before any work starts.</p>
+    <div class="stage" aria-hidden="true">
+      <div class="deep">
+        <div class="win">
+          <div class="chrome"><i></i><i></i><i></i><span data-t="name">Zaiqa Kitchen</span></div>
+          <div class="site">
+            <div class="snav"><b data-t="name">Zaiqa Kitchen</b><span data-t="n1">Menu</span><span data-t="n2">Find us</span></div>
+            <img class="pic" data-pic="0" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=900&h=620&fit=crop&q=75" alt="">
+            <strong data-t="line">Hot karahi, made when you order</strong>
+            <em data-t="act">Order on WhatsApp</em>
+          </div>
+        </div>
+        <div class="reel"><img data-pic="1" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&h=900&fit=crop&q=75" alt=""><b data-t="reel">Friday special is back</b><span data-t="name">Zaiqa Kitchen</span><u></u></div>
+        <div class="found"><p><span data-t="q">karahi near me</span></p><b data-t="name">Zaiqa Kitchen</b><small data-t="desc">Fresh karahi, tikka and naan. See the menu and order.</small></div>
       </div>
     </div>
-  </section>
-<!-- /PRICES -->
+  </div>
+</section>
 
-  <section id="work" class="work">
-    <div class="wrap">
-      <h2>Open the work and try it</h2>
-      <p class="lead">We designed and built all three as demos. They are live, so you can use them.</p>
+<section id="services">
+  <div class="wrap"><h2>One team for everything your business needs online</h2></div>
+  <div class="deck wrap">
+    <article class="card c-web" style="--i:0">
+      <div>
+        <h3>Websites</h3>
+        <p>Business sites, online stores and web apps that work on phones as well as computers. You get a live link, not just a design.</p>
+        <p class="links"><a class="btn" href="website-development/">See website details</a></p>
+      </div>
+      <div class="vis v-web" aria-hidden="true"><div class="frame"><i></i><i></i><i></i><div class="view"><img class="run" src="images/tall-lumina.jpg" width="1152" height="2160" alt="" loading="lazy"></div></div><div class="hand"><img src="images/mob-lumina.jpg" width="546" height="1182" alt="" loading="lazy"></div></div>
+    </article>
+    <article class="card c-seo" style="--i:1">
+      <div>
+        <h3>SEO and Google ranking</h3>
+        <p>We find what your customers search for, then fix your pages, speed and site structure so Google can understand and rank them.</p>
+        <p class="links"><a class="btn" href="seo/">See SEO details</a></p>
+      </div>
+      <div class="vis v-seo" aria-hidden="true"><div class="search"><span class="type">clothing shop near me</span></div><ol class="ranks"><li></li><li></li><li></li><li class="you"><b>Your business</b><span>Open today, order online</span></li></ol></div>
+    </article>
+    <article class="card c-editing" style="--i:2">
+      <div>
+        <h3>Video editing</h3>
+        <p>Raw footage turned into finished reels, shorts and long videos with clean cuts, captions, motion graphics and sound.</p>
+        <p class="links"><a class="btn" href="video-editing/">See video editing details</a><a href="https://www.instagram.com/ibad.unfiltered/" target="_blank" rel="noopener">Watch our edits</a></p>
+      </div>
+      <div class="vis v-editing" aria-hidden="true"><div class="edit"><div class="mon"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=450&fit=crop&q=70" width="800" height="450" alt="" loading="lazy"><b><span>Ten</span> <span>minutes</span> <span>a</span> <span>day</span></b></div><div class="tracks"><div><i style="flex:3"></i><i style="flex:5"></i><i style="flex:2"></i><i style="flex:4"></i></div><div><i style="flex:2"></i><i style="flex:2"></i><i style="flex:3"></i><i style="flex:2"></i></div><div class="wave"><s style="height:25%"></s><s style="height:90%"></s><s style="height:38%"></s><s style="height:54%"></s><s style="height:28%"></s><s style="height:40%"></s><s style="height:55%"></s><s style="height:62%"></s><s style="height:84%"></s><s style="height:52%"></s><s style="height:82%"></s><s style="height:31%"></s><s style="height:44%"></s><s style="height:26%"></s><s style="height:56%"></s><s style="height:44%"></s><s style="height:83%"></s><s style="height:66%"></s><s style="height:72%"></s><s style="height:65%"></s><s style="height:41%"></s><s style="height:30%"></s><s style="height:31%"></s><s style="height:67%"></s><s style="height:27%"></s><s style="height:94%"></s><s style="height:40%"></s><s style="height:81%"></s><s style="height:44%"></s><s style="height:40%"></s><s style="height:30%"></s><s style="height:46%"></s><s style="height:69%"></s><s style="height:53%"></s><s style="height:91%"></s><s style="height:37%"></s><s style="height:76%"></s><s style="height:27%"></s><s style="height:30%"></s><s style="height:31%"></s><s style="height:64%"></s><s style="height:58%"></s><s style="height:77%"></s><s style="height:76%"></s></div><em></em></div></div></div>
+    </article>
+    <article class="card c-aivideo" style="--i:3">
+      <div>
+        <h3>AI video</h3>
+        <p>AI-generated scenes, characters and voice for ads and reels, plus the titles and keywords that help people find the video.</p>
+        <p class="links"><a class="btn" href="ai-video/">See AI video details</a><a href="https://www.instagram.com/ibad_tech.ai/" target="_blank" rel="noopener">Watch our AI videos</a></p>
+      </div>
+      <div class="vis v-aivideo" aria-hidden="true"><div class="make"><p class="type">A perfume bottle in the desert at sunset</p><svg viewBox="0 0 400 225"><defs><linearGradient id="sky0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d6e"/><stop offset=".55" stop-color="#f0605d"/><stop offset="1" stop-color="#ffc65c"/></linearGradient></defs><rect width="400" height="225" fill="url(#sky0)"/><circle cx="285" cy="118" r="34" fill="#fff0b8"/><path d="M0 150q90-42 190-6t210-20v101H0z" fill="#c2503f"/><path d="M0 182q120-46 230-10t170-14v67H0z" fill="#7d2b45"/><g class="bottle"><rect x="172" y="64" width="26" height="22" rx="3" fill="#24123f"/><rect x="180" y="84" width="10" height="12" fill="#ffd98a"/><rect x="146" y="94" width="78" height="92" rx="13" fill="#ffd98a" fill-opacity=".9"/><rect x="146" y="128" width="78" height="58" rx="13" fill="#e8743b" fill-opacity=".75"/><rect x="154" y="102" width="7" height="72" rx="3.5" fill="#fff" fill-opacity=".8"/></g></svg><div class="play"></div></div></div>
+    </article>
+    <article class="card c-accounts" style="--i:4">
+      <div>
+        <h3>Account handling</h3>
+        <p>Day-to-day care of your social media accounts: profile setup, a posting schedule, captions and replies.</p>
+        <p class="links"><a class="btn" href="social-media-management/">See account handling details</a></p>
+      </div>
+      <div class="vis v-accounts" aria-hidden="true"><div class="chat"><p>Yeh suit Large mein hai?</p><p class="me">Ji haan, Large aur XL dono hain.</p><p>Delivery kitne din mein?</p><p class="me">Karachi mein do din. Order laga dein?</p></div></div>
+    </article>
+    <article class="card c-marketing" style="--i:5">
+      <div>
+        <h3>Digital marketing</h3>
+        <p>Posts, reels and campaigns planned around one goal at a time: more messages, more orders or more visitors.</p>
+        <p class="links"><a class="btn" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Digital%20marketing" target="_blank" rel="noopener">Ask about digital marketing</a></p>
+      </div>
+      <div class="vis v-marketing" aria-hidden="true"><div class="week"><div><span>Mon</span><b class="p1">Reel</b></div><div><span>Tue</span></div><div><span>Wed</span><b class="p2">Offer</b></div><div><span>Thu</span></div><div><span>Fri</span><b class="p3">Story</b><b class="p1">Reel</b></div><div><span>Sat</span></div><div><span>Sun</span><b class="p2">New stock</b></div></div></div>
+    </article>
+    <article class="card c-business" style="--i:6">
+      <div>
+        <h3>Business handling</h3>
+        <p>We look after the online side of your business: website updates, product listings, content and customer enquiries.</p>
+        <p class="links"><a class="btn" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20want%20to%20ask%20about%3A%20Business%20handling" target="_blank" rel="noopener">Ask about business handling</a></p>
+      </div>
+      <div class="vis v-business" aria-hidden="true"><ul class="todo"><li>Change the Eid prices</li><li>Add 3 new products</li><li>Answer 5 customers</li><li>Renew the domain</li></ul></div>
+    </article>
+  </div>
+</section>
 
-      <article class="project main-project">
-        <a class="screen" data-side="-14" href="https://innoibad.github.io/jacket/"><span class="slab"><img src="images/lumina-2.jpg" width="1600" height="1000" alt="LUMINA store asking How cold is it where you are, with a temperature slider beside a camel coat"></span></a>
-        <div>
-          <h3><a href="https://innoibad.github.io/jacket/">LUMINA jacket store</a></h3>
-          <p>An online store that picks the jacket for the weather. Shop, product, bag and checkout pages all work.</p>
-          <p class="try"><strong>Try this:</strong> Move the slider to Murree and watch the jacket change.</p>
-          <a class="open" href="https://innoibad.github.io/jacket/">Open the store</a>
-        </div>
-      </article>
+<section id="work">
+  <div class="wrap">
+    <h2>Real sites you can open and use</h2>
+    <p class="lead">We designed and built all three as demos. They scroll here, and they work when you open them.</p>
+    <article class="show">
+      <a class="tilt" href="https://innoibad.github.io/jacket/" tabindex="-1" aria-hidden="true"><span class="frame"><i></i><i></i><i></i><span class="view"><img class="pan" loading="lazy" src="images/tall-lumina.jpg" width="1152" height="2160" alt="LUMINA store page with a temperature slider, a camel coat and a grid of jackets"></span></span></a>
+      <div>
+        <h3>LUMINA jacket store</h3>
+        <p>An online store that picks the jacket for the weather. Shop, product, bag and checkout pages all work.</p>
+        <p class="hint">Move the slider to Murree and watch the jacket change.</p>
+        <a class="btn sun" href="https://innoibad.github.io/jacket/">Open the store</a>
+      </div>
+    </article>
+    <article class="show flip">
+      <a class="tilt" href="https://innoibad.github.io/coding-night-19-4-2026/" tabindex="-1" aria-hidden="true"><span class="frame"><i></i><i></i><i></i><span class="view"><img class="pan" loading="lazy" src="images/tall-helphub.jpg" width="1280" height="1500" alt="HelpHub AI page where a student writes a problem and sees people who can help"></span></span></a>
+      <div>
+        <h3>HelpHub AI</h3>
+        <p>Students write what they are stuck on and see who can help. Started at SMIT Grand Coding Night 2026.</p>
+        <p class="hint">Type a problem in your own words and see who matches.</p>
+        <a class="btn sun" href="https://innoibad.github.io/coding-night-19-4-2026/">Open HelpHub</a>
+      </div>
+    </article>
+    <article class="show">
+      <a class="tilt" href="https://innoibad.github.io/Hackathon-2-28-2026/" tabindex="-1" aria-hidden="true"><span class="frame"><i></i><i></i><i></i><span class="view"><img class="pan" loading="lazy" src="images/tall-clinic.jpg" width="1280" height="1100" alt="AI Clinic Manager schedule with three doctors and the day’s patients"></span></span></a>
+      <div>
+        <h3>AI Clinic Manager</h3>
+        <p>One screen for a clinic’s schedule, patients and prescriptions. Started at a hackathon in February 2026.</p>
+        <p class="hint">Open it as Reception and book a visit.</p>
+        <a class="btn sun" href="https://innoibad.github.io/Hackathon-2-28-2026/">Open the clinic</a>
+      </div>
+    </article>
+  </div>
+</section>
 
-      <article class="project main-project flip">
-        <a class="screen" data-side="16" href="https://innoibad.github.io/coding-night-19-4-2026/"><span class="slab"><img loading="lazy" src="images/helphub-2.jpg" width="1600" height="1000" alt="HelpHub AI home page where a student writes a problem and sees three people who can help"></span></a>
-        <div>
-          <h3><a href="https://innoibad.github.io/coding-night-19-4-2026/">HelpHub AI</a></h3>
-          <p>Students write what they are stuck on and see who can help. Started at SMIT Grand Coding Night 2026.</p>
-          <p class="try"><strong>Try this:</strong> Type a problem in your own words and see who matches.</p>
-          <a class="open" href="https://innoibad.github.io/coding-night-19-4-2026/">Open HelpHub</a>
-        </div>
-      </article>
+<section id="prices">
+  <div class="wrap">
+    <h2>Prices you can see before you ask</h2>
+    <table class="prices">
+      <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="website-development/">Business website</a></th><td><strong>From Rs 8,000</strong> per website</td><td>Rs 15,000</td></tr>
+        <tr><th scope="row"><a href="video-editing/">Reel editing</a></th><td><strong>From Rs 500</strong> per reel</td><td>Rs 5,000</td></tr>
+        <tr><th scope="row"><a href="ai-video/">AI video, single</a></th><td><strong>From Rs 800</strong> per video</td><td class="same">Same price</td></tr>
+        <tr><th scope="row"><a href="ai-video/">AI video, pack of 30</a></th><td><strong>Rs 14,000</strong> for 30 videos</td><td>Rs 24,000</td></tr>
+        <tr><th scope="row"><a href="social-media-management/">Social media handling</a></th><td><strong>From Rs 10,000</strong> per month</td><td class="same">Same price</td></tr>
+        <tr><th scope="row"><a href="seo/">SEO</a></th><td><strong>From Rs 9,000</strong> per month</td><td class="same">Same price</td></tr>
+      </tbody>
+    </table>
+    <p class="note">You get the final price in writing before any work starts.</p>
+  </div>
+</section>
 
-      <article class="project main-project">
-        <a class="screen" data-side="-14" href="https://innoibad.github.io/Hackathon-2-28-2026/"><span class="slab"><img loading="lazy" src="images/clinic-2.jpg" width="1600" height="1000" alt="AI Clinic Manager schedule with three doctors and the day's patients"></span></a>
-        <div>
-          <h3><a href="https://innoibad.github.io/Hackathon-2-28-2026/">AI Clinic Manager</a></h3>
-          <p>One screen for a clinic’s schedule, patients and prescriptions. Started at a hackathon in February 2026.</p>
-          <p class="try"><strong>Try this:</strong> Open it as Reception and book a visit.</p>
-          <a class="open" href="https://innoibad.github.io/Hackathon-2-28-2026/">Open the clinic</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="questions" class="wrap questions">
+<section id="questions">
+  <div class="wrap ask">
     <h2>Questions people ask</h2>
     <div>
-      <details open>
-        <summary>What is I Developer?</summary>
-        <p>I Developer is a digital agency run by Ibad Ahmed in Karachi, Pakistan. It offers website development, SEO, digital marketing, business and account handling, video editing and AI video.</p>
-      </details>
-      <details>
-        <summary>Can one agency handle my website, SEO and videos together?</summary>
-        <p>Yes. You can take a single service or combine them. A common order is website first, then SEO, then videos that bring people to the site.</p>
-      </details>
-      <details>
-        <summary>Can you guarantee the top position on Google?</summary>
-        <p>No one can honestly guarantee that, because Google decides the order. We do the work that improves your chances and show you how your pages are doing.</p>
-      </details>
-      <details>
-        <summary>Can you help my business appear in ChatGPT answers?</summary>
-        <p>We can make your site readable to AI search, write clear answers to what customers ask, and keep your business details the same everywhere. ChatGPT chooses which sources it shows.</p>
-      </details>
-      <details>
-        <summary>How much does a website cost?</summary>
-        <p>A business website starts from Rs 8,000 at launch price. Online stores, logins and payment features cost more. Send us your idea and we will reply with the full price before any work starts.</p>
-      </details>
-      <details lang="ur-Latn">
-        <summary>Pakistan mein website kaun bana kar deta hai?</summary>
-        <p>I Developer business website, online store aur web app banata hai. Apna idea WhatsApp par bhejein, kaam shuru hone se pehle aap ko price bata di jayegi.</p>
-      </details>
-      <details lang="ur-Latn">
-        <summary>Kya aap video editing aur AI video bhi karte hain?</summary>
-        <p>Ji haan. Reels, shorts aur lambi videos ki editing bhi hoti hai, aur AI se scenes, characters aur awaaz bhi banayi jati hai.</p>
-      </details>
+      <details open><summary>What is I Developer?</summary><p>I Developer is a digital agency run by Ibad Ahmed in Karachi, Pakistan. It offers website development, SEO, digital marketing, business and account handling, video editing and AI video.</p></details>
+      <details><summary>How much does a website cost?</summary><p>A business website starts from Rs 8,000 at launch price. Online stores, logins and payment features cost more. Send us your idea and we will reply with the full price before any work starts.</p></details>
+      <details><summary>Can one agency handle my website, SEO and videos together?</summary><p>Yes. You can take a single service or combine them. A common order is website first, then SEO, then videos that bring people to the site.</p></details>
+      <details><summary>Can you guarantee the top position on Google?</summary><p>No one can honestly guarantee that, because Google decides the order. We do the work that improves your chances and show you how your pages are doing.</p></details>
+      <details><summary>Can you help my business appear in ChatGPT answers?</summary><p>We can make your site readable to AI search, write clear answers to what customers ask, and keep your business details the same everywhere. ChatGPT chooses which sources it shows.</p></details>
+      <details lang="ur-Latn"><summary>Pakistan mein website kaun bana kar deta hai?</summary><p>I Developer business website, online store aur web app banata hai. Apna idea WhatsApp par bhejein, kaam shuru hone se pehle aap ko price bata di jayegi.</p></details>
+      <details lang="ur-Latn"><summary>Kya aap video editing aur AI video bhi karte hain?</summary><p>Ji haan. Reels, shorts aur lambi videos ki editing bhi hoti hai, aur AI se scenes, characters aur awaaz bhi banayi jati hai.</p></details>
     </div>
-  </section>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Pick what you need</h2>
+    <p class="lead">Tap the ones you want. We will put them in the message for you.</p>
+  </div>
+  <div class="pit" role="group" aria-label="Services to ask about">
+    <button type="button" class="pill s0" aria-pressed="false">Website</button>
+    <button type="button" class="pill s1" aria-pressed="false">Online store</button>
+    <button type="button" class="pill s2" aria-pressed="false">SEO</button>
+    <button type="button" class="pill s3" aria-pressed="false">Reels</button>
+    <button type="button" class="pill s0" aria-pressed="false">AI video</button>
+    <button type="button" class="pill s1" aria-pressed="false">Account handling</button>
+    <button type="button" class="pill s2" aria-pressed="false">Marketing</button>
+    <button type="button" class="pill s3" aria-pressed="false">YouTube editing</button>
+    <button type="button" class="pill s0" aria-pressed="false">Google listing</button>
+    <button type="button" class="pill s1" aria-pressed="false">Product listing</button>
+    <button type="button" class="pill s2" aria-pressed="false">Website repair</button>
+  </div>
+  <div class="wrap send"><a class="btn sun big" id="send" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20need%20help%20with%3A%20" target="_blank" rel="noopener">Message us on WhatsApp</a><p>Or call <a href="tel:+923711023020">0371 1023020</a></p></div>
+</section>
 </main>
 
-<footer id="contact">
-  <div class="wrap close">
-    <div>
-    <h2>Tell us what you need</h2>
-    <p>Send a message with your business name, the service you want and when you need it.</p>
-    <a class="button" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20need%20help%20with%3A%20" target="_blank" rel="noopener">Message on WhatsApp</a>
-    <p class="also">Or call <a href="tel:+923711023020">0371 1023020</a></p>
-    <p class="small"><a href="https://www.linkedin.com/company/i-developer-karachi/">I Developer on LinkedIn</a>, by <a href="https://www.linkedin.com/in/ibad-ahmed-8b2a83366/">Ibad Ahmed</a>. <a href="https://github.com/innoibad">See our code on GitHub</a></p>
-    </div>
-    <div class="stage" data-stage="footer" data-on="blue"></div>
+<footer>
+  <div class="wrap foot">
+    <p>I Developer is run by <a href="https://www.linkedin.com/in/ibad-ahmed-8b2a83366/">Ibad Ahmed</a>. We meet clients in Karachi and work online across Pakistan.</p>
+    <ul>
+      <li><a href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20need%20help%20with%3A%20">WhatsApp 0371 1023020</a></li>
+      <li><a href="tel:+923711023020">Call us</a></li>
+      <li><a href="https://www.linkedin.com/company/i-developer-karachi/">LinkedIn</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://www.instagram.com/ibad.unfiltered/">Our edits</a></li>
+      <li><a href="https://www.instagram.com/ibad_tech.ai/">Our AI videos</a></li>
+      <li><a href="https://github.com/innoibad">Our code</a></li>
+    </ul>
+    <ul>
+      <li><a href="website-development/">Websites</a></li>
+      <li><a href="seo/">SEO</a></li>
+      <li><a href="social-media-management/">Account handling</a></li>
+      <li><a href="video-editing/">Video editing</a></li>
+      <li><a href="ai-video/">AI video</a></li>
+    </ul>
+    <button type="button" id="motion" hidden>Pause motion</button>
   </div>
+  <div class="giant" aria-hidden="true"><span class="beam" aria-hidden="true"></span>Developer</div>
 </footer>
-
-<script>
-const said = document.getElementById('said');
-const buttons = document.querySelectorAll('.picker button');
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer;
-function say(text) {
-  clearInterval(timer);
-  if (calm) { said.textContent = text; return; }
-  let n = 0;
-  said.textContent = '\u200b';
-  timer = setInterval(() => {
-    said.textContent = text.slice(0, ++n);
-    if (n >= text.length) clearInterval(timer);
-  }, 35);
-}
-buttons.forEach(b => b.addEventListener('click', () => {
-  buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
-  say(b.dataset.say);
-  const watch = document.getElementById('watch');
-  watch.hidden = !b.dataset.link;
-  if (b.dataset.link) { watch.href = b.dataset.link; watch.textContent = b.dataset.watch; }
-  dispatchEvent(new CustomEvent('hero-shape', { detail: b.dataset.shape }));
-}));
-</script>
-<script src="scene.js" defer></script>
+<a class="float" href="https://wa.me/923711023020?text=Hello%20I%20Developer%2C%20I%20need%20help%20with%3A%20" target="_blank" rel="noopener">WhatsApp us</a>
+<script src="site.js" defer></script>
 </body>
 </html>
