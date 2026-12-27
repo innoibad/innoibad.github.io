@@ -177,7 +177,10 @@ h3 { font-size: clamp(2rem, 3.7vw, 3.5rem); font-weight: 700; letter-spacing: -.
 .prices tbody th { font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
 .prices tbody a { text-decoration: none; } .prices tbody a:hover { color: var(--blue); text-decoration: underline; }
 .prices strong { font-size: clamp(1.25rem, 2.4vw, 2rem); letter-spacing: -.035em; margin-right: .5rem; white-space: nowrap; }
-.prices td:last-child { color: var(--soft); }
+.prices td:last-child { text-align: right; padding-right: 0; } .prices thead th:last-child { text-align: right; padding-right: 0; }
+.prices s { color: var(--soft); font-size: clamp(1.1rem, 1.7vw, 1.4rem); text-decoration-thickness: 2px; text-decoration-color: #c0321f; margin-right: .6rem; white-space: nowrap; }
+.off { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.4rem); letter-spacing: -.02em; border-radius: 99px; padding: .3rem 1.1rem; white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .note { margin-top: 1.5rem; color: var(--soft); }
 
 /* questions */
@@ -257,7 +260,7 @@ footer { background: var(--ink); color: var(--white); overflow: clip; padding-to
 }
 @media (max-width: 640px) {
   .prices thead { display: none; } .prices tr { display: grid; padding-block: 1rem; border-bottom: 1.5px solid var(--line); }
-  .prices th, .prices td { border: 0; padding: .1rem 0; } .prices td:last-child:not(.same)::before { content: "Regular price "; } .prices .same { display: none; }
+  .prices th, .prices td { border: 0; padding: .1rem 0; } .prices td:last-child:empty { display: none; } .prices .off { margin-top: .5rem; }
   .prices strong { font-size: 1.5rem; }
 }
 .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
@@ -273,3 +276,4 @@ footer { background: var(--ink); color: var(--white); overflow: clip; padding-to
   .hero[data-kind] .pitch > p { font-size: 1.05rem; margin-top: 1rem; } #try { margin-top: 1rem; } #biz { height: 3.6rem; } .kinds { margin-block: .6rem .9rem; }
   .deep { width: 86%; margin-inline: auto; }
 }
+@media (max-width: 640px) { .prices td:last-child { text-align: left; } }

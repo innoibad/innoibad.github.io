@@ -100,7 +100,10 @@ const offer = p => ({
   '@type': 'Offer', name: p.name, url: SITE + p.page + '/', priceCurrency: 'PKR', price: p.price, availability: 'https://schema.org/InStock',
   priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'PKR', ...(p.from ? { minPrice: p.price } : { price: p.price }), unitText: p.unit },
 });
-const row = p => `        <tr><th scope="row"><a href="{base}${p.page}/">${p.name}</a></th><td><strong>${amount(p).replace(/Rs /, 'Rs\u00a0')}</strong> ${p.unit}</td><td${p.regular ? '' : ' class="same"'}>${p.regular ? rs(p.regular) : 'Same price'}</td></tr>`;
+// rounded down, so the page never promises more than the real discount
+const off = p => p.regular ? Math.floor((1 - p.price / p.regular) * 100) : 0;
+const nb = t => t.replace(/Rs /, 'Rs\u00a0');
+const row = p => `        <tr><th scope="row"><a href="{base}${p.page}/">${p.name}</a></th><td>${p.regular ? `<s><span class="sr">Regular price </span>${nb(rs(p.regular))}</s> ` : ''}<strong>${nb(amount(p))}</strong> ${p.unit}</td><td>${off(p) ? `<span class="off">${off(p)}% off</span>` : ''}</td></tr>`;
 
 function page(d) {
   const url = SITE + d.slug + '/';
@@ -157,7 +160,7 @@ ${header('../', chat)}
     <h2>Price</h2>
     <div>
       <table class="prices">
-        <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
+        <thead><tr><th scope="col">Service</th><th scope="col">${d.prices.some(k => off(P[k])) ? 'Launch price</th><th scope="col">Discount</th>' : 'Price</th><td></td>'}</tr></thead>
         <tbody>
 ${d.prices.map(k => row(P[k])).join('\n').replaceAll('{base}', '../')}
         </tbody>
@@ -227,7 +230,7 @@ for (const d of PAGES) {
 const home = path.join(root, 'index.html');
 let h = fs.readFileSync(home, 'utf8');
 const table = `    <table class="prices">
-      <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Regular price</th></tr></thead>
+      <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Discount</th></tr></thead>
       <tbody>
 ${PRICES.map(row).join('\n').replaceAll('{base}', '')}
       </tbody>
