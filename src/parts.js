@@ -1,9 +1,10 @@
 // Pieces shared by the home page and the service pages.
 const wa = text => 'https://wa.me/923711023020?text=' + encodeURIComponent(text);
 const MARK = '<span class="beam" aria-hidden="true"></span>';
+const LOGO = '<svg class="logo" viewBox="9 9 82 82" aria-hidden="true"><rect x="9" y="9" width="82" height="82" rx="14" fill="#0c1130"/><path d="M19 23h13v54H19z" fill="#ffcb3d" stroke="#ffcb3d" stroke-width="3" stroke-linejoin="round"/><path fill-rule="evenodd" d="M42 23h12a27 27 0 0 1 0 54H42zM52 38v24l19-12z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
 
 const header = (base, chat) => `<header class="bar">
-  <a class="brand" href="${base || '#main'}" aria-label="I Developer, home">${MARK}Developer</a>
+  <a class="brand" href="${base || '#main'}" aria-label="I Developer, home">${LOGO}I Developer</a>
   <button type="button" class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Main">
     <a href="${base}#services">Services</a>

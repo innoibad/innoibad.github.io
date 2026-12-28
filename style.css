@@ -30,10 +30,10 @@ h3 { font-size: clamp(2rem, 3.7vw, 3.5rem); font-weight: 700; letter-spacing: -.
 .btn.small { min-height: 2.75rem; padding-inline: 1.2rem; }
 
 /* the letter I drawn as a text cursor */
-.beam { display: inline-block; flex: none; width: .4em; height: .92em; background: linear-gradient(currentColor 0 0) top / 100% .12em no-repeat, linear-gradient(currentColor 0 0) bottom / 100% .12em no-repeat, linear-gradient(currentColor 0 0) center / .14em 100% no-repeat; }
+.beam { display: inline-block; flex: none; width: .19em; height: .92em; background: currentColor; border-radius: .02em; }
 .bar { position: fixed; z-index: 20; top: .9rem; left: 50%; translate: -50% 0; width: min(100% - 1.8rem, 1360px); display: flex; align-items: center; justify-content: space-between; padding: .5rem .55rem .5rem 1.4rem; background: #ffffffe6; backdrop-filter: blur(14px); border-radius: 99px; }
-.brand { display: inline-flex; align-items: center; gap: .24em; font-size: 1.45rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
-.brand .beam { color: var(--blue); }
+.brand { display: inline-flex; align-items: center; gap: .4em; font-size: 1.45rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
+.brand .logo { flex: none; width: 1.55em; height: 1.55em; }
 .bar nav { display: flex; align-items: center; gap: 1.8rem; font-weight: 500; }
 .bar nav a { text-decoration: none; }
 .bar nav a:not(.btn):hover { color: var(--blue); }
@@ -193,7 +193,7 @@ footer { background: var(--ink); color: var(--white); overflow: clip; padding-to
 .foot p { max-width: 24rem; color: #c5cdec; }
 #motion { justify-self: start; background: none; border: 0; padding: .5rem 0; color: #c5cdec; text-decoration: underline; text-underline-offset: .2em; }
 .giant { display: flex; align-items: center; gap: .1em; justify-content: center; font-weight: 700; font-size: 21vw; letter-spacing: -.065em; line-height: .8; margin-bottom: -.07em; padding-top: .16em; color: #1d2658; white-space: nowrap; }
-.giant .beam { height: .74em; color: var(--sun); }
+.giant .beam { height: .71em; color: var(--sun); }
 .float { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 15; background: #0b6b46; color: #fff; font-weight: 600; text-decoration: none; border-radius: 99px; padding: .85rem 1.4rem; box-shadow: 0 0 0 3px #ffffffb0; }
 .float.away { visibility: hidden; opacity: 0; }
 @media (min-width: 900px) { .float { display: none; } }
