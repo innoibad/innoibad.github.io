@@ -67,7 +67,8 @@ ${SERVICES.map(([k, n, url, text, keys, pic]) => `      <article class="item c-$
           <p>${text}</p>
           ${keys.map(x => price(m.P[x], m)).join('\n          ')}
           <p class="links"><a class="btn" href="${wa('Hello I Developer, I want to ask about: ' + n)}" target="_blank" rel="noopener" aria-label="Ask about ${n} on WhatsApp">Ask on WhatsApp</a><a href="${url}" aria-label="More about ${n}">More details</a></p>
-        </div>${pic ? `
+        </div>${pic && pic[3] ? `
+        <video class="peek" src="${pic[3]}" poster="${pic[0]}" width="${pic[1]}" height="${pic[2]}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : pic ? `
         <img class="peek" src="${pic[0]}" width="${pic[1]}" height="${pic[2]}" alt="" loading="lazy">` : ''}
       </article>`).join('\n')}
     </div>

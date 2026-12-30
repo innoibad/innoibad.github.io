@@ -374,3 +374,10 @@ h1, h2, h3 { word-spacing: .04em; }
   .clips figcaption { font-size: 1.05rem; } details summary { font-size: 1.08rem; }
   .float { font-size: .95rem; padding: .65rem 1.05rem; }
 }
+video.peek { background: #f1f1f1; object-fit: cover; aspect-ratio: 9 / 16; }
+/* the shop picture on the Websites page opens the shop */
+.shop { position: relative; display: block; color: inherit; text-decoration: none; }
+.shop .frame, .shop .hand { transition: translate .3s; } .shop strong { display: inline-block; margin-top: 1.4rem; font-size: 1.15rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: .1em; }
+@media (hover: hover) { .shop:hover .frame { translate: 0 -.4rem; } .shop:hover .hand { translate: 0 -.8rem; } }
+.shop:focus-visible { outline: .2rem solid var(--sun); outline-offset: .6rem; border-radius: 1rem; }
+.shop + .fine { margin-top: .4rem; font-size: 1rem; }

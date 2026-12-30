@@ -52,8 +52,8 @@ const VIDEOS = {
 const clip = (base, id) => { const v = VIDEOS[id], film = `<video src="${base}videos/${id}.mp4" poster="${base}videos/${id}.webp" width="540" height="960" muted loop playsinline preload="none"${v.at ? '' : ` aria-label="${v.name}"`}></video>`; return `<div class="phone">${v.at ? `<a href="https://www.instagram.com/${v.at}/" target="_blank" rel="noopener" aria-label="${v.name}. See more on Instagram">${film}<span>@${v.at}</span></a>` : `<div class="film">${film}</div>`}<button type="button" class="snd" aria-pressed="false">Sound on</button></div>`; };
 
 // Small working pictures for the service pages. Decorative: the text beside them says the same thing.
-const visual = (key, base) => `<div class="vis v-${key}"${key === 'editing' || key === 'aivideo' ? '' : ' aria-hidden="true"'}>${{
-  web: `<div class="frame"><i></i><i></i><i></i><div class="view"><img class="run" src="${base}images/fabric-shop.webp" width="1000" height="832" alt="" loading="lazy"></div></div><div class="hand"><img src="${base}images/fabric-women.webp" width="420" height="909" alt="" loading="lazy"></div>`,
+const visual = (key, base) => `<div class="vis v-${key}"${key === 'web' || key === 'editing' || key === 'aivideo' ? '' : ' aria-hidden="true"'}>${{
+  web: `<a class="shop" href="https://54-252-190-54.sslip.io/" target="_blank" rel="noopener" aria-label="Open the Ibad Fabric shop"><div class="frame"><i></i><i></i><i></i><div class="view"><img class="run" src="${base}images/fabric-shop.webp" width="1000" height="832" alt="" loading="lazy"></div></div><div class="hand"><img src="${base}images/fabric-women.webp" width="420" height="909" alt="" loading="lazy"></div><strong>Open the shop</strong></a><p class="fine">Our own project. The products are samples.</p>`,
   seo: `<div class="search"><span class="type">clothing shop near me</span></div><ol class="ranks"><li></li><li></li><li></li><li class="you"><b>Your business</b><span>Open today, order online</span></li></ol>`,
   accounts: `<div class="chat"><p>Is this suit in Large?</p><p class="me">Yes, we have Large and XL.</p><p>How long is delivery?</p><p class="me">Two days in Karachi. Shall I book it?</p></div>`,
   editing: clip(base, 'no-excuses'),
@@ -62,7 +62,7 @@ const visual = (key, base) => `<div class="vis v-${key}"${key === 'editing' || k
 
 // Name, page, plain explanation, price keys (see build-pages.js), picture.
 const SERVICES = [
-  ['web', 'Websites', 'website-development/', 'A website for your business that works on every phone. Customers see what you offer and message you or order.', ['website'], ['images/fabric-men.webp', 420, 909]],
+  ['web', 'Websites', 'website-development/', 'A website for your business that works on every phone. Customers see what you offer and message you or order.', ['website'], ['videos/web-developer.webp', 420, 747, 'videos/web-developer-small.mp4']],
   ['editing', 'Video editing', 'video-editing/', 'Send us your raw video. We cut it, add captions, music and motion graphics, and send it back ready to post.', ['reel'], ['videos/no-excuses.webp', 540, 960]],
   ['aivideo', 'AI video', 'ai-video/', 'A video ad made with AI. You need no camera, model or studio.', ['ai1', 'ai30'], ['videos/degree-skill.webp', 540, 960]],
   ['seo', 'Google ranking (SEO)', 'seo/', 'SEO helps people find you when they search on Google. We fix your pages so Google understands them.', ['seo']],

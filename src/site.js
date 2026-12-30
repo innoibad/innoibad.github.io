@@ -11,7 +11,7 @@ $('#menu').onclick = e => { if (e.target.closest('a') && document.body.classList
 
 /* motion switch */
 const sw = $('#motion');
-const setStill = v => { still = v; root.classList.toggle('still', v); sw.textContent = v ? 'Play motion' : 'Pause motion'; $$('.phone video').forEach(x => { if (v) x.pause(); else if (x.closest('.go')) x.play().catch(() => {}); }); if (v) { root.style.setProperty('--rx', 0); root.style.setProperty('--ry', 0); } };
+const setStill = v => { still = v; root.classList.toggle('still', v); sw.textContent = v ? 'Play motion' : 'Pause motion'; $$('.phone video').forEach(x => { if (v) x.pause(); else if (x.closest('.go')) x.play().catch(() => {}); }); $$('video.peek').forEach(x => { if (v) x.pause(); else if (x.closest('.on')) x.play().catch(() => {}); }); if (v) { root.style.setProperty('--rx', 0); root.style.setProperty('--ry', 0); } };
 sw.hidden = false; setStill(still); sw.onclick = () => setStill(!still);
 calm.addEventListener('change', e => setStill(e.matches));
 
@@ -88,6 +88,10 @@ if (items.length && !still) {
   const rise = new IntersectionObserver(l => { let n = 0; l.forEach(e => { e.target.classList.toggle('on', e.isIntersecting); if (e.isIntersecting && e.target.classList.contains('wait')) { e.target.style.setProperty('--d', n++ * 110 + 'ms'); e.target.classList.replace('wait', 'rise'); } }); }, { threshold: .12 });
   items.forEach(c => { rise.observe(c); c.addEventListener('animationend', e => { if (e.animationName === ($('.off', c) ? 'badge' : 'rise')) c.classList.remove('rise'); }); });
 }
+
+/* the reel in the Websites card plays only while it is on screen */
+const reel = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting && !still) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .3 });
+$$('video.peek').forEach(v => reel.observe(v));
 
 /* the shop: a tapped line shows its own screens */
 const shot = $('.shot');
