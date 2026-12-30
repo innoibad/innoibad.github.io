@@ -26,12 +26,11 @@ const PAGES = [
     h1: 'Business websites in Pakistan from Rs 8,000',
     intro: 'I Developer builds business sites, online stores and web apps that work on phones as well as computers. When it is finished you get a live link to share with customers.',
     get: ['A design made for your business, not a copied template', 'Pages that work on phone, tablet and computer', 'A WhatsApp button so customers can message you directly', 'Page titles and descriptions set up so Google can read the site'],
-    proof: 'Try our demo builds: <a href="https://innoibad.github.io/jacket/">LUMINA jacket store</a>, <a href="https://innoibad.github.io/coding-night-19-4-2026/">HelpHub AI</a> and <a href="https://innoibad.github.io/Hackathon-2-28-2026/">AI Clinic Manager</a>.',
+    proof: 'Our biggest build is <a href="../#work">Ibad Fabric</a>, a full online shop. You can also try our demo builds: <a href="https://innoibad.github.io/jacket/">LUMINA jacket store</a>, <a href="https://innoibad.github.io/coding-night-19-4-2026/">HelpHub AI</a> and <a href="https://innoibad.github.io/Hackathon-2-28-2026/">AI Clinic Manager</a>.',
     faq: [
       ['How much does a business website cost in Pakistan?', 'At I Developer a business website starts from Rs 8,000 at launch price. Online stores, logins and payment features cost more, and you get the full price before work starts.'],
       ['Is domain and hosting included?', 'A domain is paid separately to the domain company. We tell you the yearly cost first, and the domain should be registered in your name.'],
       ['Can you improve a website I already have?', 'Yes. Send the link on WhatsApp and we will tell you what can be fixed and what it costs.'],
-      ['Business website banwane ka kitna kharcha aata hai?', 'I Developer mein business website Rs 8,000 se shuru hoti hai. Online store ya login wale features ki price kaam dekh kar pehle bata di jati hai.', 'ur'],
     ],
   },
   {
@@ -46,7 +45,6 @@ const PAGES = [
       ['How much does reel editing cost in Pakistan?', 'Reel editing at I Developer starts from Rs 500 at launch price. Longer footage and heavy motion graphics cost more, and you hear the price before we start.'],
       ['How do I send my footage?', 'Upload it to Google Drive and send the link on WhatsApp. This keeps the full video quality.'],
       ['Do you edit long YouTube videos?', 'Yes. Send the length and a sample of the style you want, and we will quote for it.'],
-      ['Reel edit karwane ke kitne paise lagte hain?', 'I Developer mein reel editing Rs 500 se shuru hoti hai. Footage aur style WhatsApp par bhejein, final price pehle bata di jayegi.', 'ur'],
     ],
   },
   {
@@ -61,7 +59,6 @@ const PAGES = [
       ['How much does an AI video ad cost in Pakistan?', 'One AI video at I Developer starts from Rs 800. A pack of 30 videos is Rs 14,000, which is about Rs 467 per video instead of Rs 800.'],
       ['Who is the 30-video pack for?', 'It suits a business that wants to post one video a day for a month.'],
       ['Can the video show my own product?', 'Yes. Send clear photos of the product and we will build the scenes around it.'],
-      ['Pakistan mein AI video ad kaun banata hai?', 'I Developer small business ke liye AI video ads banata hai. Ek video Rs 800 se, aur 30 videos ka pack Rs 14,000 ka hai.', 'ur'],
     ],
   },
   {
@@ -76,7 +73,6 @@ const PAGES = [
       ['How much does SEO cost in Pakistan?', 'Monthly SEO at I Developer starts from Rs 9,000. Sites with many pages or strong competition cost more, and we look at your site before we quote.'],
       ['How long does SEO take?', 'Expect months, not days. A new page has to be found and indexed first, and then it competes with older sites.'],
       ['Can you guarantee the first position on Google?', 'No. Google decides the order, so no agency can honestly promise it. We show you the work done and the change in searches each month.'],
-      ['Google par website upar kaise aati hai?', 'Sahi keywords, saaf likhe hue pages, tez website aur doosri sites se links se. I Developer yeh kaam Rs 9,000 mahana se karta hai, lekin pehli position ki guarantee koi nahi de sakta.', 'ur'],
     ],
   },
   {
@@ -91,7 +87,6 @@ const PAGES = [
       ['How much does social media management cost in Pakistan?', 'Account handling at I Developer starts from Rs 10,000 a month. The price depends on how many posts and platforms you need.'],
       ['Are paid ads included?', 'No. Money spent on Facebook or Instagram ads goes to Meta and is separate from our monthly fee.'],
       ['Do I have to share my password?', 'For Facebook and Instagram business accounts you can usually give access through Meta Business Suite without sharing a password.'],
-      ['Instagram account handle karwane ki fees kya hai?', 'I Developer mein account handling Rs 10,000 mahana se shuru hoti hai. Ads ka kharcha is se alag hota hai.', 'ur'],
     ],
   },
 ];
@@ -134,7 +129,8 @@ function page(d) {
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../images/logo.png">
-<link rel="preload" href="../font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../heading.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 1)}
@@ -182,16 +178,16 @@ ${d.get.map(g => `        <li>${g}</li>`).join('\n')}
   <section class="wrap split">
     <h2>How it works</h2>
     <ol class="steps">
-      <li><strong>Tell us what you need.</strong> Send a WhatsApp message with your business name and an example you like.</li>
-      <li><strong>Agree the price.</strong> We reply with the price, the delivery date and the number of changes included.</li>
-      <li><strong>Check the work.</strong> You see it and ask for changes before it is final.</li>
+      <li><strong>Send a message.</strong> Tell us on WhatsApp what your business does and what you need. Write in English or Urdu.</li>
+      <li><strong>Get your price.</strong> We tell you the full price, the delivery date and the number of changes included. Nothing starts until you say yes.</li>
+      <li><strong>Check it, then use it.</strong> You see the work first and ask for changes. Then it is yours.</li>
     </ol>
   </section>
 
   <section id="questions" class="wrap split">
-    <h2>Questions people ask</h2>
+    <h2>Common questions</h2>
     <div class="qs">
-${d.faq.map(([q, a, l], i) => `      <details${i ? '' : ' open'}${l ? ' lang="ur-Latn"' : ''}>
+${d.faq.map(([q, a], i) => `      <details${i ? '' : ' open'}>
         <summary>${q}</summary>
         <p>${a}</p>
       </details>`).join('\n')}
@@ -229,14 +225,7 @@ for (const d of PAGES) {
 // Home page: everything between the markers is rewritten.
 const home = path.join(root, 'index.html');
 let h = fs.readFileSync(home, 'utf8');
-const table = `    <table class="prices">
-      <thead><tr><th scope="col">Service</th><th scope="col">Launch price</th><th scope="col">Discount</th></tr></thead>
-      <tbody>
-${PRICES.map(row).join('\n').replaceAll('{base}', '')}
-      </tbody>
-    </table>
-    <p class="note">You get the final price in writing before any work starts.</p>`;
-h = h.replace(/<body>[\s\S]*<\/body>/, () => require('./home')(table));
+h = h.replace(/<body>[\s\S]*<\/body>/, () => require('./home')({ P, amount, off, rs, nb }));
 const m = h.match(/ld\+json">([\s\S]*?)<\/script>/);
 const ld = JSON.parse(m[1]);
 ld['@graph'][0].priceRange = `${rs(500)} - ${rs(14000)}`;

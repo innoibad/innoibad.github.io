@@ -16,7 +16,7 @@ sw.hidden = false; setStill(still); sw.onclick = () => setStill(!still);
 calm.addEventListener('change', e => setStill(e.matches));
 
 /* hero: the visitor's own business, drawn as they type */
-const hero = $('.hero[data-kind]');
+const hero = $('.demo');
 if (hero) {
   const u = (id, n) => `images/hero/${id}-${n}.webp`;
   const K = {
@@ -32,7 +32,7 @@ if (hero) {
   const name = () => input.value.trim() || K[kind].name;
   function link() {
     const n = input.value.trim(), label = $(`[data-k=${kind}]`).textContent.toLowerCase();
-    want.href = 'https://wa.me/923711023020?text=' + encodeURIComponent(n ? `Hello I Developer, my business is ${n} (${label}). I want a website like the sample on your site.` : `Hello I Developer, I want a website for my business (${label}).`);
+    want.href = 'https://wa.me/923711023020?text=' + encodeURIComponent(n ? `Hello I Developer, my business is ${n} (${label}). I want a website like the sample on your site.` : 'Hello I Developer, I need help with: ');
   }
   function show(k) {
     kind = k; hero.dataset.kind = k; const d = K[k];
@@ -62,29 +62,45 @@ const seen = new IntersectionObserver(l => l.forEach(e => {
 }), { threshold: .35 });
 $$('.vis').forEach(v => seen.observe(v));
 
-/* scroll: the deck sinks back, the project pages scroll inside their frames */
-const stacked = matchMedia('(min-width: 900px) and (min-height: 640px)');
-const cards = $$('.deck .card'), shows = $$('.show').map(el => ({ el, img: $('.pan', el), view: $('.view', el), tilt: $('.frame', el) }));
+/* scroll: the project pages move inside their frames */
+const shows = $$('.show').map(el => ({ img: $('.pan', el), view: $('.view', el) }));
 let queued = false;
 function paint() {
   queued = false; const H = innerHeight;
-  if (!still && stacked.matches) cards.forEach((c, i) => { const n = cards[i + 1]; if (!n) return; const p = Math.min(1, Math.max(0, 1 - (n.getBoundingClientRect().top - c.offsetHeight * .15) / H)); c.style.scale = (1 - p * .06).toFixed(4); });
   for (const s of shows) {
     const r = s.view.getBoundingClientRect(); if (r.bottom < -100 || r.top > H + 100) continue;
     const p = Math.min(1, Math.max(0, (H * .75 - r.top) / (H * .75 + r.height * .4))), room = Math.max(0, s.img.offsetHeight - r.height);
     s.img.style.translate = still ? '' : `0 ${(-room * p).toFixed(1)}px`;
-    const up = Math.min(1, Math.max(0, (H - r.top) / (H * .55)));
-    s.tilt.style.transform = still ? '' : `rotateX(${((1 - up) * 32).toFixed(2)}deg) scale(${(.88 + up * .12).toFixed(3)})`;
   }
 }
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); stacked.addEventListener('change', () => cards.forEach(c => { c.style.scale = ''; })); addEventListener('load', ask); ask();
+addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
 
 /* the floating button steps aside where a WhatsApp button is already in view */
 const float = $('.float'), busy = new Set();
 const aside = new IntersectionObserver(l => { l.forEach(e => busy[e.isIntersecting ? 'add' : 'delete'](e.target)); float.classList.toggle('away', busy.size > 0); });
-$$('.hero, #contact, footer').forEach(e => aside.observe(e));
+$$('.hero, .demo, #contact, footer').forEach(e => aside.observe(e));
 
-/* the falling service names come with their own script, fetched when they are close */
-const pit = $('.pit'), here = document.currentScript.src;
-if (pit) { const near = new IntersectionObserver(l => { if (!l[0].isIntersecting) return; near.disconnect(); const t = document.createElement('script'); t.src = new URL('pit.js', here); document.head.append(t); }, { rootMargin: '1500px' }); near.observe(pit); }
+/* service cards rise once as they come into view; their phones drift only while visible */
+const items = $$('.item');
+if (items.length && !still) {
+  items.forEach(c => { if (c.getBoundingClientRect().top > innerHeight) c.classList.add('wait'); });
+  const rise = new IntersectionObserver(l => { let n = 0; l.forEach(e => { e.target.classList.toggle('on', e.isIntersecting); if (e.isIntersecting && e.target.classList.contains('wait')) { e.target.style.setProperty('--d', n++ * 110 + 'ms'); e.target.classList.replace('wait', 'rise'); } }); }, { threshold: .12 });
+  items.forEach(c => { rise.observe(c); c.addEventListener('animationend', e => { if (e.animationName === ($('.off', c) ? 'badge' : 'rise')) c.classList.remove('rise'); }); });
+}
+
+/* the shop: a tapped line shows its own screens */
+const shot = $('.shot');
+if (shot) {
+  const win = $('.frame img', shot), tel = $('.tall', shot), lines = $$('.feature li button');
+  const turn = (img, name) => { const s = `images/${name}.webp`; if (img.getAttribute('src') === s) return; const pre = new Image(); pre.onload = () => { img.src = s; if (!still) img.animate([{ opacity: .25, scale: .97 }, { opacity: 1, scale: 1 }], { duration: 320, easing: 'ease-out' }); }; pre.src = s; };
+  lines.forEach(b => { b.onclick = () => { lines.forEach(x => x.setAttribute('aria-pressed', x === b)); turn(win, b.dataset.big); turn(tel, b.dataset.tall); }; });
+}
+
+/* contact: chosen services go into the WhatsApp message */
+const pills = $$('.pill'), send = $('#send');
+pills.forEach(p => { p.onclick = () => {
+  p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true');
+  const l = pills.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.textContent);
+  send.href = 'https://wa.me/923711023020?text=' + encodeURIComponent(l.length ? `Hello I Developer, I need: ${l.join(', ')}.` : 'Hello I Developer, I need help with: ');
+}; });
