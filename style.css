@@ -381,3 +381,8 @@ video.peek { background: #f1f1f1; object-fit: cover; aspect-ratio: 9 / 16; }
 @media (hover: hover) { .shop:hover .frame { translate: 0 -.4rem; } .shop:hover .hand { translate: 0 -.8rem; } }
 .shop:focus-visible { outline: .2rem solid var(--sun); outline-offset: .6rem; border-radius: 1rem; }
 .shop + .fine { margin-top: .4rem; font-size: 1rem; }
+/* the whole service card opens its details page; the WhatsApp button stays on top */
+.item > div { position: static; }
+.item .links a:not(.btn)::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.item .links .btn { position: relative; z-index: 2; }
+.item:hover .links a:not(.btn) { text-decoration-thickness: .16em; }
